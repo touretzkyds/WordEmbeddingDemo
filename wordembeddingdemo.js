@@ -442,6 +442,15 @@ class Demo {
             this.handleFeatureDraftChange(event);
         });
 
+        // Reset the Odd One Out result and message as soon as any of the four words is edited
+        const oddOneOutForm = document.getElementById("odd-one-out-form");
+        oddOneOutForm.addEventListener("input", () => {
+            document.getElementById("odd-one-out-result").innerText = "----";
+            const message = document.getElementById("odd-one-out-message");
+            message.classList.remove("odd-one-out-error");
+            message.replaceChildren();
+        });
+
         this.listenersBound = true;
     }
 
